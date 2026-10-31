@@ -9,16 +9,40 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack{
+            pinos(colors: [.red,.blue,.green,.yellow])
+            pinos(colors: [.red,.blue,.green,.yellow])
+            pinos(colors: [.red,.blue,.green,.red])
+            
         }
-        .padding()
+        .padding(20)
+        
     }
 }
+
+func pinos(colors: Array<Color>) -> some View{
+        HStack{
+            ForEach(colors.indices, id: \.self){
+                index in
+                Circle().foregroundStyle(colors[index])
+            }
+            HStack{
+                VStack{
+                    Circle()
+                    Circle()
+                    }
+                VStack{
+                    Circle()
+                    Circle()
+                }
+            }
+        }
+}
+
+
 
 #Preview {
     ContentView()
 }
+
+
