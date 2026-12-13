@@ -11,7 +11,7 @@ import SwiftUI
 struct Projeto_1App: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CodeBreakerView()
         }
     }
 }

@@ -11,16 +11,16 @@ import SwiftUI
 typealias peg = Color
 
 struct codebreaker {
-    var certo: Code
-    var tentativa: Code
-    var tentativasantes: [Code]
-    var escolhaspino: [pinos]
+    var certo: Code = Code(kind: .master)
+    var tentativa: Code = Code(kind: .palpites)
+    var tentativasantes: [Code] = [Code]()
+    let escolhaspino: [peg] = [.red,.green,.blue,.yellow]
 }
 
 
-struct code{
+struct Code{
     var kind: tipo
-    var pinos: [pinos]
+    var pinos: [peg] = [.red,.green,.blue,.yellow]
     
     enum tipo{
         case master
